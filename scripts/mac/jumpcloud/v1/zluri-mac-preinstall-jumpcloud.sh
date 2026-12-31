@@ -5,6 +5,7 @@ ORG_TOKEN=<ORG_TOKEN>
 INTERVAL=600000
 SCREEN_RECORD=off
 LOCAL_SERVER=on
+REGION="" # us or ca. Leave empty if your Zluri account is in the US
 echo "$ORG_TOKEN"
 echo "$CURRENT_USER"
 echo "$HOMEDIR"
@@ -21,7 +22,7 @@ if [ ! -d /tmp/zluritemp ]; then
 else
    echo "zluritemp dir exists"
 fi
-echo "{\"org_token\": \"$ORG_TOKEN\", \"interval\": \"$INTERVAL\", \"screen_recording\": \"$SCREEN_RECORD\", \"silent_auth\": \"on\", \"local_server\": \"$LOCAL_SERVER\"}" > /tmp/zluritemp/client-config.json
+echo "{\"org_token\": \"$ORG_TOKEN\", \"interval\": \"$INTERVAL\", \"screen_recording\": \"$SCREEN_RECORD\", \"silent_auth\": \"on\", \"local_server\": \"$LOCAL_SERVER\"${REGION:+, \"region\": \"$REGION\"}}" > /tmp/zluritemp/client-config.json
 echo "====written the client config json file required configurations in temp directory===="
 
 
@@ -58,7 +59,7 @@ else
 fi
 
 
-echo "{\"org_token\": \"$ORG_TOKEN\", \"interval\": \"$INTERVAL\", \"screen_recording\": \"$SCREEN_RECORD\", \"silent_auth\": \"on\", \"local_server\": \"$LOCAL_SERVER\"}" > $HOMEDIR/Library/Application\ Support/zluri/client-config.json
+echo "{\"org_token\": \"$ORG_TOKEN\", \"interval\": \"$INTERVAL\", \"screen_recording\": \"$SCREEN_RECORD\", \"silent_auth\": \"on\", \"local_server\": \"$LOCAL_SERVER\"${REGION:+, \"region\": \"$REGION\"}}" > $HOMEDIR/Library/Application\ Support/zluri/client-config.json
 echo "====written the client config json file required configurations in appData directory===="
 
 

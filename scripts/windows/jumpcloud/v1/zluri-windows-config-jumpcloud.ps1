@@ -14,15 +14,17 @@ if ( -not (get-installedModule "RunAsUser" -ErrorAction SilentlyContinue)) {
 $Command = {
 $expectedVersion = "4.0.1.0" # Update the minimum version that is expected to be present in the system
 $orgToken = "<orgToken>" # replace your org token here
+$region = "" # us or ca. Leave empty if your Zluri account is in the US
+$regionJson = if ($region) { ', "region": "' + $region + '"' }
 
 #Values to insert into client-config.json file
 $configValues = @"
     {
-        "org_token": $orgToken, 
+        "org_token": "$orgToken",
         "interval": "3600000",
         "local_server":"on",
         "silent_auth": "on",
-         "hide_zluri_tray_icon": false
+         "hide_zluri_tray_icon": false$regionJson
     }
 "@ 
 

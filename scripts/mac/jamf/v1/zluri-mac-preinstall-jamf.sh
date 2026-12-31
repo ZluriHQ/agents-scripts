@@ -4,6 +4,7 @@ HOMEDIR=$(/usr/bin/dscl . -read /Users/"$CURRENT_USER" NFSHomeDirectory | /usr/b
 ORG_TOKEN= <OrgToken>
 INTERVAL=600000
 SCREEN_RECORD=off
+REGION="" # us or ca. Leave empty if your Zluri account is in the US
 echo "$ORG_TOKEN"
 echo "$CURRENT_USER"
 echo "$HOMEDIR"
@@ -39,7 +40,7 @@ if [ ! -d /tmp/zluritemp ]; then
 else
    echo "zluritemp dir exists"
 fi
-echo "{\"org_token\": \"$ORG_TOKEN\", \"interval\": \"$INTERVAL\", \"screen_recording\": \"$SCREEN_RECORD\", \"silent_auth\": \"on\"}" > /tmp/zluritemp/client-config.json
+echo "{\"org_token\": \"$ORG_TOKEN\", \"interval\": \"$INTERVAL\", \"screen_recording\": \"$SCREEN_RECORD\", \"silent_auth\": \"on\"${REGION:+, \"region\": \"$REGION\"}}" > /tmp/zluritemp/client-config.json
 echo "====written the client config json file required configurations in temp directory===="
 
 
@@ -81,7 +82,7 @@ fi
 sudo mkdir -p $HOMEDIR/Library/Application\ Support/zluri
 
 
-echo "{\"org_token\": \"$ORG_TOKEN\", \"interval\": \"$INTERVAL\", \"screen_recording\": \"$SCREEN_RECORD\", \"silent_auth\": \"on\"}" > $HOMEDIR/Library/Application\ Support/zluri/client-config.json
+echo "{\"org_token\": \"$ORG_TOKEN\", \"interval\": \"$INTERVAL\", \"screen_recording\": \"$SCREEN_RECORD\", \"silent_auth\": \"on\"${REGION:+, \"region\": \"$REGION\"}}" > $HOMEDIR/Library/Application\ Support/zluri/client-config.json
 echo "====written the client config json file required configurations in temp directory===="
 
 
