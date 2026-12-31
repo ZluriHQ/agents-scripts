@@ -5,7 +5,10 @@ ORG_TOKEN=<orgToken>
 INTERVAL=3000
 SCREEN_RECORD=off
 LOCAL_SERVER=on
+HIDE_ZLURI_TRAY_ICON=false
+REGION="" # us or ca. Leave empty if your Zluri account is in the US
 
+[ -n "$REGION" ] && REGION_JSON=", \"region\": \"$REGION\""
 CONFIG_JSON=$(cat << EOF 
 {
   "org_token": "$ORG_TOKEN",
@@ -13,7 +16,7 @@ CONFIG_JSON=$(cat << EOF
   "screen_recording": "$SCREEN_RECORD",
   "silent_auth": "on",
   "local_server": "$LOCAL_SERVER",
-  "hide_zluri_tray_icon": $HIDE_ZLURI_TRAY_ICON
+  "hide_zluri_tray_icon": $HIDE_ZLURI_TRAY_ICON$REGION_JSON
 }
 EOF
 )

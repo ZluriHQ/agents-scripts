@@ -5,6 +5,7 @@ ORG_TOKEN=<ORG_TOKEN>
 INTERVAL=600000
 SCREEN_RECORD=off
 LOCAL_SERVER=on
+REGION="" # us or ca. Leave empty if your Zluri account is in the US
 
 
 sudo chown -R ${CURRENT_USER}:wheel /Applications/zluri.app
@@ -28,7 +29,7 @@ echo "ZLURIDIR: $ZLURIDIR"
 
 
 if [ -d "$ZLURIDIR" ]; then
-   echo "{\"org_token\": \"$ORG_TOKEN\", \"interval\": \"$INTERVAL\", \"screen_recording\": \"$SCREEN_RECORD\", \"silent_auth\": \"on\", \"local_server\": \"$LOCAL_SERVER\"}" > "$ZLURIDIR"/client-config.json
+   echo "{\"org_token\": \"$ORG_TOKEN\", \"interval\": \"$INTERVAL\", \"screen_recording\": \"$SCREEN_RECORD\", \"silent_auth\": \"on\", \"local_server\": \"$LOCAL_SERVER\"${REGION:+, \"region\": \"$REGION\"}}" > "$ZLURIDIR"/client-config.json
    echo "===writing config json file to appData directory==="
    else
      echo "zluri folder doesn't exist, cannot write config json file"

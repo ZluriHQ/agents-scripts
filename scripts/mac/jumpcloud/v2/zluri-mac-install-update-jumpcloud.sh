@@ -10,10 +10,12 @@ SILENT_AUTH=on              # Turn this off if agent should up if authentication
 LOCAL_SERVER=on             # This is required when browser agent can authenticate with loggedin info from desktop agents
 EXPECTED_VERSION="4.0.2"    # Replace with the latest version
 HIDE_ZLURI_TRAY_ICON=false  # Setting this flag will not show the zluri icon on the status bar above
+REGION="" # us or ca. Leave empty if your Zluri account is in the US
 ZLURI_PKG_URL="https://zluri-prod-agent-builds.s3.us-west-2.amazonaws.com/zluri-4.0.2.pkg"
 
 ################################################## DO NOT MAKE ANY MODIFICATION BELOW ##################################################
 
+[ -n "$REGION" ] && REGION_JSON=", \"region\": \"$REGION\""
 CONFIG_JSON=$(cat << EOF
 {
   "org_token": "$ORG_TOKEN",
@@ -21,7 +23,7 @@ CONFIG_JSON=$(cat << EOF
   "screen_recording": "$SCREEN_RECORD",
   "silent_auth": "$SILENT_AUTH",
   "local_server": "$LOCAL_SERVER",
-  "hide_zluri_tray_icon": $HIDE_ZLURI_TRAY_ICON
+  "hide_zluri_tray_icon": $HIDE_ZLURI_TRAY_ICON$REGION_JSON
 }
 EOF
 )

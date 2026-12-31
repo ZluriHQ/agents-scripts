@@ -3,6 +3,8 @@ $expectedVersion = "4.0.1.0" # Update the minimum version that is expected to be
 
 #Values to insert into client-config.json file
 $configValues = '{"org_token": "<orgToken>","interval": "3600000","local_server":"on","silent_auth": "on", "hide_zluri_tray_icon": false}' #Replace <orgToken> with valid valid orgToken
+$region = "" # us or ca. Leave empty if your Zluri account is in the US
+if ($region) { $configValues = $configValues.TrimEnd('}') + ', "region": "' + $region + '"}' }
 
 #########################################################################################
 

@@ -5,6 +5,7 @@ INTERVAL=600000
 SCREEN_RECORD=off       # Setting this flag to on will require screen record permission. NOTE: ZLURI WILL NOT RECORD SCREEN
 LOCAL_SERVER=on         # Setting this flag on will start a server which helps in cross authenticating zluri browser extension
 HIDE_ZLURI_TRAY_ICON=false # Setting this flag will not show the zluri icon on the status bar above
+REGION="" # us or ca. Leave empty if your Zluri account is in the US
 ZluriPackageLink="https://zluri-prod-agent-builds.s3.us-west-2.amazonaws.com/zluri-4.0.2.pkg"   ## Add the expected zluri package link to install here
 
 CURRENT_USER=$( echo "show State:/Users/ConsoleUser" | scutil | awk '/Name :/ && ! /loginwindow/ { print $3 }' ) 
@@ -16,6 +17,7 @@ echo "$HOMEDIR"
 echo "$LOCAL_SERVER"
 
 
+[ -n "$REGION" ] && REGION_JSON=", \"region\": \"$REGION\""
 CONFIG_JSON=$(cat <<EOF
 {
   "org_token": "$ORG_TOKEN",
@@ -23,7 +25,7 @@ CONFIG_JSON=$(cat <<EOF
   "screen_recording": "$SCREEN_RECORD",
   "silent_auth": "on",
   "local_server": "$LOCAL_SERVER",
-  "hide_zluri_tray_icon": $HIDE_ZLURI_TRAY_ICON
+  "hide_zluri_tray_icon": $HIDE_ZLURI_TRAY_ICON$REGION_JSON
 }
 EOF
 )

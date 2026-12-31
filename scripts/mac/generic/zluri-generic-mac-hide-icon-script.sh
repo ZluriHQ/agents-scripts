@@ -10,6 +10,7 @@ INTERVAL=600000 # check enrollment API in ms
 SCREEN_RECORD=off # screen recording permission
 LOCAL_SERVER=on # node auth server, cross auth of DA & BA, as per the customer pref
 HIDE_ZLURI_TRAY_ICON=true # Setting this flag will not show the zluri icon on the status bar above
+REGION="" # us or ca. Leave empty if your Zluri account is in the US
 
 # Validate required inputs
 if [ -z "$CURRENT_USER" ]; then
@@ -18,6 +19,7 @@ if [ -z "$CURRENT_USER" ]; then
 fi
 
 # Create config JSON
+[ -n "$REGION" ] && REGION_JSON=", \"region\": \"$REGION\""
 CONFIG_JSON=$(cat << EOF 
 {
   "org_token": "$ORG_TOKEN",
@@ -25,7 +27,7 @@ CONFIG_JSON=$(cat << EOF
   "screen_recording": "$SCREEN_RECORD",
   "silent_auth": "on",
   "local_server": "$LOCAL_SERVER",
-  "hide_zluri_tray_icon": $HIDE_ZLURI_TRAY_ICON
+  "hide_zluri_tray_icon": $HIDE_ZLURI_TRAY_ICON$REGION_JSON
 }
 EOF
 )

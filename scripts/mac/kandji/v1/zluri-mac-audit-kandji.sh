@@ -5,6 +5,7 @@ INTERVAL=600000
 SCREEN_RECORD=off
 LOCAL_SERVER=on
 HIDE_ZLURI_TRAY_ICON=false 
+REGION="" # us or ca. Leave empty if your Zluri account is in the US
 
 
 CURRENT_USER=$( echo "show State:/Users/ConsoleUser" | scutil | awk '/Name :/ && ! /loginwindow/ { print $3 }' )
@@ -14,6 +15,7 @@ echo "$CURRENT_USER"
 echo "$HOMEDIR"
 echo "$LOCAL_SERVER"
 
+[ -n "$REGION" ] && REGION_JSON=", \"region\": \"$REGION\""
 CONFIG_JSON=$(cat << EOF
 {
   "org_token": "$ORG_TOKEN",
@@ -21,7 +23,7 @@ CONFIG_JSON=$(cat << EOF
   "screen_recording": "$SCREEN_RECORD",
   "silent_auth": "on",
   "local_server": "$LOCAL_SERVER",
-  "hide_zluri_tray_icon": $HIDE_ZLURI_TRAY_ICON
+  "hide_zluri_tray_icon": $HIDE_ZLURI_TRAY_ICON$REGION_JSON
 }
 EOF
 )
